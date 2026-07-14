@@ -4,7 +4,7 @@ import { useAuth } from '../../hooks/useAuth'
 import {
   LayoutDashboard, BookOpen, MessageSquareText, Code2, Layers,
   FolderKanban, Brain, Briefcase, Sparkles, BarChart3, Settings,
-  Menu, X, LogOut, History,
+  Menu, X, LogOut, History, ScrollText,
 } from 'lucide-react'
 import './AppLayout.css'
 
@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { to: '/journal', label: 'Journal', icon: BookOpen },
   { to: '/english', label: 'English Hub', icon: MessageSquareText },
   { to: '/dsa', label: 'DSA Tracker', icon: Code2 },
+  { to: '/leetcode', label: 'LeetCode Records', icon: ScrollText },
   { to: '/skills', label: 'Languages & Subjects', icon: Layers },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
   { to: '/interview', label: 'Interview Prep', icon: Brain },

@@ -8,6 +8,7 @@ import HistoryPage from './pages/HistoryPage'
 import JournalPage from './pages/JournalPage'
 import EnglishHubPage from './pages/EnglishHubPage'
 import DsaTrackerPage from './pages/DsaTrackerPage'
+import LeetCodePage from './pages/LeetCodePage'
 import SkillsPage from './pages/SkillsPage'
 import ProjectsPage from './pages/ProjectsPage'
 import InterviewPrepPage from './pages/InterviewPrepPage'
@@ -62,6 +63,7 @@ export default function App() {
               <Route path="journal" element={<JournalPage />} />
               <Route path="english" element={<PrivateRoute requireAuth={false}><EnglishHubPage /></PrivateRoute>} />
               <Route path="dsa" element={<DsaTrackerPage />} />
+              <Route path="leetcode" element={<LeetCodePage />} />
               <Route path="skills" element={<SkillsPage />} />
               <Route path="projects" element={<ProjectsPage />} />
               <Route path="interview" element={<InterviewPrepPage />} />

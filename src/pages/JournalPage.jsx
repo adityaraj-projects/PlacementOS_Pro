@@ -282,7 +282,7 @@ export default function JournalPage() {
                 <EmptyState icon={CalendarDays} title="No entries yet" copy="Your first journal entry will show up here." />
               ) : (
                 <div className="timeline-list">
-                  {entries.slice(0, 30).map((e) => {
+                  {entries.map((e) => {
                     // strip image dataurl or large markdown from summary snippet
                     const cleanText = (e.biggest_win || e.studied || 'No notes')
                       .replace(/!\[.*?\]\(data:image\/.*?\)/g, '[Image]')

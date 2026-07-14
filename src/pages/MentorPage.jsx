@@ -87,21 +87,23 @@ export default function MentorPage() {
       const improvementPrompt = `Given these weak areas: ${weakAreas.join(', ') || 'none flagged yet'}, suggest one concrete improvement focus for tomorrow, 2 sentences max.`
       const planPrompt = `Suggest a focused tomorrow study plan (DSA, English, project work, interview prep) in 2-3 sentences for an MCA placement-prep student.`
 
-      const [feedback, improvement, plan] = await Promise.all([
-        generateAIResponse(feedbackPrompt, {
-          provider: aiSettings.provider,
-          apiKey: aiSettings.apiKey,
-          fallbackType: 'mentor_feedback',
-          fallbackContext: { studyHours, tasksCompleted, totalTasks, streak },
-        }),
-        generateAIResponse(improvementPrompt, {
-          provider: aiSettings.provider,
-          apiKey: aiSettings.apiKey,
-          fallbackType: 'mentor_improvement_suggestions',
-          fallbackContext: { weakAreas },
-        }),
-        generateAIResponse(planPrompt, { provider: aiSettings.provider, apiKey: aiSettings.apiKey, fallbackType: 'mentor_tomorrow_plan' }),
-      ])
+      const feedback = await generateAIResponse(feedbackPrompt, {
+        provider: aiSettings.provider,
+        apiKey: aiSettings.apiKey,
+        fallbackType: 'mentor_feedback',
+        fallbackContext: { studyHours, tasksCompleted, totalTasks, streak },
+      })
+      const improvement = await generateAIResponse(improvementPrompt, {
+        provider: aiSettings.provider,
+        apiKey: aiSettings.apiKey,
+        fallbackType: 'mentor_improvement_suggestions',
+        fallbackContext: { weakAreas },
+      })
+      const plan = await generateAIResponse(planPrompt, {
+        provider: aiSettings.provider,
+        apiKey: aiSettings.apiKey,
+        fallbackType: 'mentor_tomorrow_plan'
+      })
 
       const saved = await upsertMentorReview(activeUserId, {
         review_date: today(),
@@ -180,21 +182,23 @@ export default function MentorPage() {
       const improvementPrompt = `Suggest one concrete improvement focus based on these time wasters: "${editTimeWasters}". Keep it to 1-2 sentences.`
       const planPrompt = `Suggest a tomorrow study plan in 2 sentences for placement preparation.`
 
-      const [feedback, improvement, plan] = await Promise.all([
-        generateAIResponse(feedbackPrompt, {
-          provider: aiSettings.provider,
-          apiKey: aiSettings.apiKey,
-          fallbackType: 'mentor_feedback',
-          fallbackContext: { studyHours: 2, tasksCompleted: 2, totalTasks: 3, streak: 5 },
-        }),
-        generateAIResponse(improvementPrompt, {
-          provider: aiSettings.provider,
-          apiKey: aiSettings.apiKey,
-          fallbackType: 'mentor_improvement_suggestions',
-          fallbackContext: { weakAreas: [] },
-        }),
-        generateAIResponse(planPrompt, { provider: aiSettings.provider, apiKey: aiSettings.apiKey, fallbackType: 'mentor_tomorrow_plan' }),
-      ])
+      const feedback = await generateAIResponse(feedbackPrompt, {
+        provider: aiSettings.provider,
+        apiKey: aiSettings.apiKey,
+        fallbackType: 'mentor_feedback',
+        fallbackContext: { studyHours: 2, tasksCompleted: 2, totalTasks: 3, streak: 5 },
+      })
+      const improvement = await generateAIResponse(improvementPrompt, {
+        provider: aiSettings.provider,
+        apiKey: aiSettings.apiKey,
+        fallbackType: 'mentor_improvement_suggestions',
+        fallbackContext: { weakAreas: [] },
+      })
+      const plan = await generateAIResponse(planPrompt, {
+        provider: aiSettings.provider,
+        apiKey: aiSettings.apiKey,
+        fallbackType: 'mentor_tomorrow_plan'
+      })
 
       setEditFeedback(feedback.text)
       setEditImprovement(improvement.text)

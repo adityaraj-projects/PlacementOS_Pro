@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { getLocalYYYYMMDD } from '../lib/supabaseClient'
-import { getTasksInRange, deleteTask } from '../lib/api/tasks'
+import { getTasksInRange, hardDeleteTask } from '../lib/api/tasks'
 import EmptyState from '../components/ui/EmptyState'
 import { Calendar, Check, X, ChevronLeft, ChevronRight, History as HistoryIcon, Trash2 } from 'lucide-react'
 
@@ -37,7 +37,7 @@ export default function HistoryPage() {
   const handleDelete = async (taskId) => {
     setDeletingId(taskId)
     try {
-      await deleteTask(taskId)
+      await hardDeleteTask(taskId)
       setAllTasks((prev) => prev.filter((t) => t.id !== taskId))
     } finally {
       setDeletingId(null)

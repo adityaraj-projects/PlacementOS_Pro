@@ -32,11 +32,15 @@ export async function getTasksInRange(userId, startDate, endDate) {
         .eq('user_id', userId)
         .gte('task_date', startDate)
         .lte('task_date', endDate)
-        .neq('is_deleted', true)
       if (error) throw error
-      return data
+      return (data || []).filter(
+        (task) => !task.is_deleted || (task.is_deleted && task.is_completed)
+      )
     },
-    (task) => task.task_date >= startDate && task.task_date <= endDate && !task.is_deleted
+    (task) =>
+      task.task_date >= startDate &&
+      task.task_date <= endDate &&
+      (!task.is_deleted || (task.is_deleted && task.is_completed))
   )
 }
 
@@ -139,6 +143,26 @@ export async function deleteTask(id) {
         .single()
       if (error) throw error
       return data
+    }
+  )
+}
+
+/**
+ * Hard-delete a task permanently from the database and local cache.
+ */
+export async function hardDeleteTask(id) {
+  const userId = await getAuthenticatedUserId()
+
+  return offlineDb.delete(
+    'daily_tasks',
+    userId,
+    id,
+    async () => {
+      const { error } = await supabase
+        .from('daily_tasks')
+        .delete()
+        .eq('id', id)
+      if (error) throw error
     }
   )
 }
